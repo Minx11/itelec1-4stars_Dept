@@ -9,4 +9,10 @@ class MenuItem extends Model
 {
     /** @use HasFactory<\Database\Factories\MenuItemFactory> */
     use HasFactory;
+    protected $fillable = ['category_id', 'name', 'price', 'is_available'];
+
+public function category()
+{
+    return $this->belongsTo(Category::class);
+}
 }
