@@ -12,9 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('menu_items', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+    $table->id();
+    $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+    $table->string('name');
+    $table->decimal('price', 8, 2);
+    $table->boolean('is_available')->default(true);
+    $table->timestamps();
+});
     }
 
     /**
