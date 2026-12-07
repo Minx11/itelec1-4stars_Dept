@@ -1,0 +1,365 @@
+:root {
+    --maroon: #7d0a20;
+    --maroon-dark: #62061a;
+    --maroon-soft: #a8344c;
+    --gold: #ffc61a;
+    --cream: #fffbf7;
+    --blush: #fbefee;
+    --ink: #6b2433;
+    --muted: #7a6e70;
+    --line: #ecdcd9;
+    --grey: #e1e1e1;
+    --header-h: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: var(--header-h); }
+
+body {
+    margin: 0;
+    font-family: 'Work Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ---------- Header (sticks to top while scrolling) ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--maroon);
+    color: var(--gold);
+    border-bottom: 3px solid var(--gold);
+}
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+}
+.main-nav { display: flex; gap: 32px; }
+.main-nav a {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+.main-nav a:hover { color: #fff; }
+.main-nav a.active { color: #fff; border-bottom-color: var(--gold); }
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 8px;
+    cursor: pointer;
+}
+.nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--gold);
+    margin: 5px 0;
+}
+
+/* ---------- Layout ---------- */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 760px; }
+.center { text-align: center; }
+.section { padding: 56px 0; }
+.section-tight { padding-top: 0; }
+.section-alt { background: var(--blush); }
+.section-title { color: var(--maroon); font-size: 2rem; font-weight: 400; margin: 0 0 16px; }
+.lead { margin: 0 0 24px; color: var(--muted); font-size: 0.9rem; }
+.text-link { color: var(--maroon); font-weight: 500; }
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 480px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #7d0a20 0%, #a8344c 45%, #d9a3ac 78%, var(--cream) 100%);
+}
+.hero-art {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 92%;
+    width: auto;
+    max-width: 58%;
+    object-fit: contain;
+    object-position: left bottom;
+    pointer-events: none;
+}
+.hero-text {
+    position: relative;
+    width: 100%;
+    padding: 0 24px 40px 42%;
+}
+.hero h1 { margin: 0; color: var(--gold); font-size: 2.8rem; font-weight: 500; line-height: 1.2; }
+.hero p { margin: 6px 0 0 44px; color: #fff; font-size: 1.05rem; }
+
+/* ---------- Pills (category buttons) ---------- */
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 0 0 40px;
+}
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--maroon);
+    color: var(--gold);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 32px;
+    border: 2px solid var(--maroon);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.pill:hover { background: var(--maroon-dark); }
+.pill:focus-visible, .main-nav a:focus-visible, .brand:focus-visible,
+input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+.pill-active { background: #fff; color: var(--maroon); }
+.pill-active:hover { background: var(--blush); }
+.pill-x { font-size: 1.2rem; line-height: 1; font-weight: 700; }
+.pill-button { margin-top: 8px; }
+
+/* ---------- Search ---------- */
+.search { max-width: 460px; margin: 0 auto 24px; }
+.search input {
+    width: 100%;
+    padding: 10px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(125, 10, 32, 0.15);
+}
+
+/* ---------- Menu grid / cards ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 32px;
+}
+.card {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(125, 10, 32, 0.07);
+}
+.card-image { aspect-ratio: 16 / 9; background: var(--grey); }
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
+.card-body { padding: 16px 20px 18px; }
+.card-body h3 { margin: 0; font-size: 1.15rem; font-weight: 400; color: var(--maroon); }
+.card-desc { margin: 4px 0 12px; font-size: 0.85rem; color: var(--muted); }
+.card-price { margin: 0; text-align: right; font-size: 0.9rem; color: var(--maroon); font-weight: 500; }
+.empty { text-align: center; margin: 48px 0; }
+
+/* ---------- Home info ---------- */
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.info h3 { margin: 0 0 8px; color: var(--maroon); font-weight: 600; }
+.info p { margin: 0; }
+
+/* ---------- About ---------- */
+.narrow p { text-align: justify; }
+
+/* ---------- Contact form ---------- */
+.contact-form { margin-top: 24px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; margin-bottom: 6px; font-weight: 500; color: var(--maroon); }
+.field input, .field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #d9c3c0;
+    border-radius: 6px;
+}
+.field .invalid { border-color: #c0392b; background: #fff6f5; }
+.error { margin: 6px 0 0; color: #c0392b; font-size: 0.9rem; }
+.alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 8px; }
+.alert-success { background: #e8f6ec; color: #1e6b3a; border: 1px solid #b7e1c4; }
+.alert-error { background: #fdecea; color: #a5281b; border: 1px solid #f3c1bb; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--maroon);
+    color: var(--gold);
+    border-top: 3px solid var(--gold);
+    text-align: center;
+    padding: 28px 24px;
+}
+.site-footer p { margin: 0; font-size: 0.9rem; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+
+/* New elements: hidden on desktop */
+.nav-overlay, .nav-close { display: none; }
+
+/* ---------- Mobile + small tablet (side drawer nav, stacked hero) ---------- */
+@media (max-width: 860px) {
+    body { overflow-x: hidden; }
+    body.nav-open { overflow: hidden; }
+
+    /* Header: logo + name on the left, hamburger on the right */
+    .header-inner { padding: 0 16px; gap: 8px; }
+    .brand { font-size: 0.85rem; min-width: 0; flex: 1; }
+    .brand-logo { flex-shrink: 0; }
+    .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-toggle { display: block; flex-shrink: 0; }
+
+    /* Drawer sliding in from the right */
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(78vw, 300px);
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 72px 0 24px;
+        background: var(--maroon);
+        border-left: 3px solid var(--gold);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.35);
+        overflow-y: auto;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.25s ease, visibility 0s linear 0.25s;
+        z-index: 210;
+    }
+    .main-nav.is-open {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.25s ease;
+    }
+    .main-nav a {
+        padding: 16px 24px;
+        font-size: 1.05rem;
+        border-bottom: 1px solid rgba(255, 198, 26, 0.2);
+    }
+    .main-nav a.active { color: #fff; background: var(--maroon-dark); }
+
+    .nav-close {
+        display: block;
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        padding: 4px 10px;
+        background: none;
+        border: 0;
+        color: var(--gold);
+        font-size: 2rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    /* Dim page behind the drawer */
+    .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+        z-index: 200;
+    }
+    .nav-overlay.is-open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.25s ease;
+    }
+
+    /* Hero: text on top (solid maroon so it's readable), girl bottom-left underneath */
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+        padding-top: 32px;
+        background: linear-gradient(180deg,
+            #7d0a20 0%, #7d0a20 38%, #a8344c 62%, #d9a3ac 85%, var(--cream) 100%);
+    }
+    .hero-text { order: 1; padding: 0 16px; text-align: center; }
+    .hero h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+    .hero p { margin: 8px 0 0; font-size: 0.95rem; }
+    .hero-art {
+        order: 2;
+        position: static;
+        align-self: flex-start;
+        height: auto;
+        width: min(85%, 380px);
+        max-width: none;
+        margin-top: 16px;
+    }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+    .container { padding: 0 16px; }
+
+    .section { padding: 36px 0; }
+    .section-title { font-size: 1.6rem; }
+
+    .pill-row { gap: 10px; margin-bottom: 28px; }
+    .pill { padding: 8px 22px; }
+
+    .grid, .info-grid { grid-template-columns: 1fr; gap: 20px; }
+    .narrow p { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
