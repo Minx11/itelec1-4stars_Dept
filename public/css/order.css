@@ -1,0 +1,296 @@
+/* =========================================================
+   Order + Order Status pages (Milestone 4)
+   Uses the colour variables from style.css
+   ========================================================= */
+
+.order-section { padding-bottom: 0; }
+
+/* ---------- Form fields ---------- */
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+}
+.field-time input { max-width: 200px; }
+
+/* ---------- Order rows ---------- */
+.order-labels,
+.order-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px 120px;
+    gap: 16px;
+}
+.order-labels {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    color: var(--maroon);
+    font-weight: 500;
+}
+.order-labels span:nth-child(2),
+.order-labels span:nth-child(3) { text-align: center; }
+
+.order-row { align-items: start; margin-bottom: 14px; }
+.cell-label { display: none; }
+
+.select-wrap { position: relative; }
+.select-wrap::before {
+    content: "\25BC";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: var(--maroon);
+    pointer-events: none;
+}
+.order-select,
+.qty-input {
+    width: 100%;
+    padding: 11px 12px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #d9c3c0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(125, 10, 32, 0.08);
+}
+.order-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 11px 44px 11px 36px;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+.qty-input { text-align: center; }
+.order-select.invalid,
+.qty-input.invalid { border-color: #c0392b; background: #fff6f5; }
+
+.remove-row {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #c0392b;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.remove-row:hover { background: #fdecea; }
+.remove-row:focus-visible,
+.add-row:focus-visible,
+.order-select:focus-visible,
+.qty-input:focus-visible,
+.modal-ok:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.line-price {
+    display: block;
+    padding-top: 11px;
+    text-align: center;
+    color: var(--maroon);
+    font-weight: 500;
+}
+
+/* ---------- "Place another order" ---------- */
+.order-add {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px 120px;
+    gap: 16px;
+}
+.add-row {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    font: inherit;
+    font-style: italic;
+    color: #777;
+    background: #ececec;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.add-row:hover:not(:disabled) { background: #e2e2e2; }
+.add-row:disabled { opacity: 0.5; cursor: not-allowed; }
+.add-row-plus { font-style: normal; font-size: 1.1rem; }
+
+/* ---------- Total ---------- */
+.order-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 24px;
+    margin: 28px 0 24px;
+    color: var(--maroon);
+}
+.order-total-amount {
+    min-width: 120px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* ---------- Place order button: sticks to the bottom until the footer ---------- */
+.order-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+    margin-top: 28px;
+    padding: 14px 0 18px;
+    text-align: center;
+    background: rgba(255, 251, 247, 0.96);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(4px);
+}
+.pill-gold-ring {
+    justify-content: center;
+    min-width: 180px;
+    border-color: var(--gold);
+}
+.pill:disabled { opacity: 0.7; cursor: wait; }
+
+/* ---------- Order Status ---------- */
+.status-flash { max-width: 460px; margin: 0 auto 24px; text-align: center; }
+
+.status-card {
+    max-width: 520px;
+    margin: 0 auto 32px;
+    padding: 18px 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(125, 10, 32, 0.07);
+}
+.status-list {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 10px 16px;
+    margin: 0;
+}
+.status-list dt { color: var(--maroon); font-weight: 500; }
+.status-list dd { margin: 0; word-break: break-word; }
+
+.status-badge {
+    display: inline-block;
+    padding: 1px 14px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--maroon-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.status-preparing { background: #ffe9a8; }
+.status-ready { background: #cdeed8; color: #1e6b3a; }
+.status-completed { background: #e4e4e4; color: #555; }
+.status-cancelled { background: #fdecea; color: #a5281b; }
+
+.table-wrap { max-width: 720px; margin: 0 auto 32px; overflow-x: auto; }
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--line);
+}
+.order-table th,
+.order-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.order-table th { background: var(--blush); color: var(--maroon); font-weight: 600; white-space: nowrap; }
+.order-table .num { text-align: right; white-space: nowrap; }
+.order-table tfoot td { border-bottom: 0; border-top: 2px solid var(--maroon); color: var(--maroon); font-weight: 700; }
+.order-table tfoot td:first-child { text-align: right; }
+
+.status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding-bottom: 8px;
+}
+
+/* ---------- Success pop up ---------- */
+body.modal-open { overflow: hidden; }
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(30, 0, 8, 0.65);
+}
+.modal-backdrop[hidden] { display: none; }
+
+.modal {
+    width: min(360px, 100%);
+    padding: 28px 24px 24px;
+    text-align: center;
+    background: var(--maroon);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    animation: modal-pop 0.2s ease-out;
+}
+.modal h2 { margin: 0 0 8px; color: var(--gold); font-size: 1.25rem; font-weight: 600; }
+.modal p { margin: 0 0 20px; color: #fff; font-size: 0.95rem; word-break: break-word; }
+.modal-ok {
+    padding: 8px 36px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--maroon-dark);
+    background: var(--gold);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+}
+.modal-ok:hover { background: #ffd54a; }
+
+@keyframes modal-pop {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    .field-grid { grid-template-columns: 1fr; }
+
+    .order-labels { grid-template-columns: 1fr; }
+    .order-labels span:nth-child(2),
+    .order-labels span:nth-child(3) { display: none; }
+
+    .order-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px dashed var(--line);
+    }
+    .order-row .order-cell:first-child { grid-column: 1 / -1; }
+    .cell-label { display: block; margin-bottom: 4px; font-size: 0.8rem; color: var(--muted); }
+    .line-price { padding-top: 11px; text-align: left; font-size: 1.05rem; }
+
+    .order-add { grid-template-columns: 1fr; }
+    .add-row { grid-column: 1; }
+
+    .order-total { justify-content: space-between; }
+    .order-total-amount { min-width: 0; }
+
+    .order-bar { padding: 12px 0 14px; }
+    .order-bar .pill { width: 100%; }
+
+    .status-card { padding: 16px; }
+    .status-list { grid-template-columns: 1fr; gap: 2px 0; }
+    .status-list dd { margin-bottom: 10px; }
+    .status-actions .pill { width: 100%; }
+    .order-table th, .order-table td { padding: 9px 10px; font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal { animation: none; }
+}
