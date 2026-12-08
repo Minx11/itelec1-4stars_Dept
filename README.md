@@ -1,4 +1,4 @@
-# UCLM Campus Canteen Ordering System
+# UCLM Campus Canteen Online Canteen Ordering System For UCLM
 
 **Group Name:** 4stars Dept
 
