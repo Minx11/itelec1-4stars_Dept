@@ -1,103 +1,164 @@
-Group Name: 4stars Dept
-Group Members:
+# UCLM Campus Canteen Ordering System
 
-* Liz Jasmin Cabag
-* Ray Gabriel Eturma
-* Christelle Anne Papelleras
-* Joswei Loi Rabaya
+**Group Name:** 4stars Dept
 
-**Setup Steps (Milestone 2)**
+**Group Members:**
+- Liz Jasmin Cabag
+- Ray Gabriel Eturma
+- Christelle Anne Papelleras
+- Joswei Loi Rabaya
 
-Requirements: PHP 8.2 or higher, Composer, Git, and XAMPP (Apache and MySQL).
+**GitHub Repository:** https://github.com/Minx11/itelec1-4stars_Dept
 
-**For the project lead**
+**Project Description**
 
-1. Create the Laravel project inside the repository:
-   ```bash
-   composer create-project laravel/laravel temp-laravel
-   ```
-   Copy everything from `temp-laravel` into the repository folder, keep this README, then delete `temp-laravel`.
-2. Set MySQL in `.env.example` (leave the password blank). Never commit `.env`:
-   ```
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=canteen_db
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-3. Push the Laravel project so the members can pull it:
-   ```bash
-   git add .
-   git commit -m "Add Laravel project with MySQL .env.example"
-   git push
-   ```
-4. Invite every member as a collaborator (Settings → Collaborators) and ask them to pull the project.
-5. Check that every member has pushed at least one commit.
-6. Before tagging, pull everyone's work and test it:
-   ```bash
-   git pull
-   php artisan migrate:fresh --seed
-   ```
-   The command must finish with no errors.
-7. Commit and push the README:
-   ```bash
-   git add README.md
-   git commit -m "Add README setup steps"
-   git push
-   ```
-8. Tag the milestone only after everyone's work is pushed, then push the tag:
-   ```bash
-   git tag m2
-   git push origin m2
-   ```
-9. Check that the tag link opens: https://github.com/Minx11/itelec1-4stars_Dept/tree/m2
+The UCLM Campus Canteen Ordering System is a web-based application developed using Laravel and MySQL. It allows students and staff to browse available food and drinks, place orders, and check their order status. It also provides an admin section for managing menu items and customer orders.
 
-**For group members**
+**Requirements**
 
-1. Accept the GitHub collaborator invitation for this repository. Without it, `git push` fails with a 403 error.
-2. Clone the repository and install the packages:
-   ```bash
-   git clone https://github.com/Minx11/itelec1-4stars_Dept.git
-   cd itelec1-4stars_Dept
-   composer install
-   ```
-3. Create your own environment file and app key:
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
-4. Start Apache and MySQL in XAMPP. In phpMyAdmin, create an empty database named `canteen_db`. Do not create tables by hand.
-5. Open your `.env` and set the database section. Use your own MySQL password if you have one:
-   ```
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=canteen_db
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-6. Build the tables and load the sample catalog data:
-   ```bash
-   php artisan migrate:fresh --seed
-   ```
-7. Set your Git identity so your commits count for you:
-   ```bash
-   git config --global user.name "Your Full Name"
-   git config --global user.email "email-used-on-your-github"
-   ```
-8. Make your changes, then push them:
-   ```bash
-   git pull
-   git add .
-   git commit -m "Describe what you did"
-   git push
-   ```
-   Always run `git pull` before `git push`. Check `git status` first and make sure `.env` is not listed.
-9. Confirm your commit appears on GitHub under your name.
+Before setting up the project, make sure you have installed:
+
+- PHP 8.2 or higher
+- Composer
+- Git
+- XAMPP (Apache and MySQL)
+- Node.js and npm
+
+**Setup Instructions**
+
+**1. Clone the Repository**
+
+```bash
+git clone https://github.com/Minx11/itelec1-4stars_Dept.git
+cd itelec1-4stars_Dept
+```
+
+**2. Install Dependencies**
+
+Install the Laravel packages:
+
+```bash
+composer install
+```
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+**3. Configure the Environment**
+
+Create your own `.env` file using the example:
+
+```bash
+cp .env.example .env
+```
+
+For Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+**4. Configure the MySQL Database**
+
+1. Open XAMPP.
+2. Start Apache and MySQL.
+3. Open phpMyAdmin.
+4. Create a database named `canteen_db`.
+5. Open the `.env` file and configure the database settings:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=canteen_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Use your own MySQL password if you have one.
+
+**5. Run Migrations and Seeders**
+
+Create the database tables and insert the sample catalog records:
+
+```bash
+php artisan migrate --seed
+```
+
+**6. Build Frontend Assets**
+
+```bash
+npm run build
+```
+
+**7. Start the Laravel Server**
+
+```bash
+php artisan serve
+```
+
+Open your browser and visit:
+
+http://127.0.0.1:8000
+
+**System Features**
+
+**Public Pages**
+- Home page
+- About page
+- Food and drinks catalog
+- Search and category filtering
+- Contact Us form
+- Online food ordering
+- Order status page
+
+**Admin Management**
+- Admin dashboard
+- Add new catalog items
+- View catalog items
+- Edit catalog items
+- Delete catalog items
+- Update customer order statuses
+
+**Web Service**
+- JSON endpoint for retrieving catalog data from the database
+
+**Sessions and Security**
+- Flash messages after successful operations
+- Session-based customer name and order reference storage
+- CSRF protection on forms
+- Escaped output using Blade syntax
+- Protected database queries
+- `.env` excluded from Git tracking
 
 **Database**
 
-Tables: `categories` and `menu_items` (one category has many menu items).
+The project uses MySQL as its database management system.
 
-Never commit `.env`. It holds your own local passwords.
+The database includes categories and menu items, with a one-to-many relationship where one category can have multiple menu items.
+
+Additional tables support the system's other features, including customer orders and contact submissions.
+
+Database tables are created using Laravel migrations, while sample catalog records are inserted using seeders.
+
+**Important Notes**
+
+- Always make sure MySQL is running before starting the application.
+- Never commit or upload your `.env` file to GitHub.
+- Use `.env.example` as the reference for environment configuration.
+- Run migrations and seeders when setting up the project for the first time.
+- Run `git pull` before starting new work to get the latest changes.
+- Commit and push your changes so other group members can access them.
+
+**Group Repository**
+
+https://github.com/Minx11/itelec1-4stars_Dept
