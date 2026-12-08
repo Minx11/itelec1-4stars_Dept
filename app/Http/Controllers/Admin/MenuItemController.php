@@ -57,7 +57,7 @@ class MenuItemController extends Controller
             $menuItem->delete();
         } catch (QueryException $e) {
             return redirect()->route('admin.menu-items.index')
-                ->with('error', 'This item is used in existing orders and cannot be deleted. Untick "Available" instead.');
+                ->with('error', '');
         }
 
         return redirect()->route('admin.menu-items.index')->with('success', 'Menu item deleted.');
